@@ -16,6 +16,7 @@ struct board {
     board_pin_mode_t gpio_mode[4];
     bool             gpio_level[4];
     bool             five_v;
+    uint32_t         lora_tx;
 };
 
 static uint64_t now_ms(void)
@@ -139,4 +140,80 @@ uint32_t board_subghz_sweep(board_t *b, subghz_band_t band, int8_t *out, int n)
         out[i] = (int8_t)v;
     }
     return band == SUBGHZ_BAND_433 ? 433050u : 868000u;
+}
+
+/* ---- 2.4 GHz scanner (synthetic) ------------------------------------------ */
+int board_nrf_scan(board_t *b, uint8_t *occ, int n)
+{
+    uint32_t t = board_millis(b) / 150;
+    /* Busy around Wi-Fi ch 1/6/11 -> 2412/2437/2462 MHz, mapped into n bins over 2400..2525. */
+    const int centres_mhz[] = { 2412, 2437, 2462 };
+    for (int i = 0; i < n; i++) {
+        int mhz = 2400 + i * 125 / (n > 1 ? n - 1 : 1);
+        int v = (int)((i * 2246822519u + t * 2654435761u) % 12); /* 0..11 noise */
+        for (unsigned c = 0; c < 3; c++) {
+            int d = mhz - centres_mhz[c]; if (d < 0) d = -d;
+            if (d <= 8) v += (9 - d) * 9;
+        }
+        if (v > 100) v = 100;
+        occ[i] = (uint8_t)v;
+    }
+    return n;
+}
+
+/* ---- NFC poll (mock NTAG215) ---------------------------------------------- */
+#include <string.h>
+void board_nfc_poll(board_t *b, board_nfc_tag_t *out)
+{
+    if (!out) return;
+    out->present = true;
+    strncpy(out->type, "NFC-A", sizeof(out->type) - 1); out->type[sizeof(out->type)-1]=0;
+    strncpy(out->uid, "04:A2:3F:1C:55:80:91", sizeof(out->uid) - 1); out->uid[sizeof(out->uid)-1]=0;
+    out->atqa = 0x0044;   /* NTAG21x */
+    out->sak  = 0x00;
+    out->amp  = 62 + (uint8_t)((board_millis(b) / 200) % 6); /* wobble for a live feel */
+    out->phase = 141;
+}
+
+/* ---- LoRa link (mock) ----------------------------------------------------- */
+void board_lora_status(board_t *b, board_lora_t *out)
+{
+    if (!out) return;
+    out->last_rssi = (int16_t)(-104 + (int)((board_millis(b) / 300) % 7)); /* -104..-98 */
+    out->last_snr  = (int8_t)(7 + (int)((board_millis(b) / 500) % 3));     /* 7..9 */
+    out->rx_count  = 12 + board_millis(b) / 4000;  /* trickle in */
+    out->tx_count  = b ? b->lora_tx : 0;
+}
+void board_lora_tx_test(board_t *b) { if (b) b->lora_tx++; }
+
+/* ---- IR captures (mock) --------------------------------------------------- */
+int board_ir_captures(board_t *b, board_ir_code_t *out, int max)
+{
+    (void)b;
+    static const board_ir_code_t codes[] = {
+        { "NEC",  0x0004, 0x0008 },
+        { "NEC",  0x0004, 0x0040 },
+        { "RC5",  0x0000, 0x0035 },
+        { "SONY", 0x0001, 0x0015 },
+    };
+    int n = (int)(sizeof(codes)/sizeof(codes[0]));
+    if (n > max) n = max;
+    for (int i = 0; i < n; i++) out[i] = codes[i];
+    return n;
+}
+
+/* ---- Wi-Fi scan (mock) ---------------------------------------------------- */
+int board_wifi_scan(board_t *b, board_ap_t *out, int max)
+{
+    (void)b;
+    static const board_ap_t aps[] = {
+        { "hwdojo-lab",  6, -42 },
+        { "office-2g",   1, -58 },
+        { "cafe_guest", 11, -67 },
+        { "IoT-hidden",  6, -79 },
+    };
+    int n = (int)(sizeof(aps)/sizeof(aps[0]));
+    if (n > max) n = max;
+    for (int i = 0; i < n; i++) out[i] = aps[i];
+    return n;
 }

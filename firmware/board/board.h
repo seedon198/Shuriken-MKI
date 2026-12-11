@@ -94,6 +94,40 @@ uint32_t board_subghz_sweep(board_t *b, subghz_band_t band, int8_t *out, int n);
 /* kHz per bin, for labelling the peak frequency. */
 uint32_t board_subghz_bin_khz(subghz_band_t band, int n);
 
+/* ---- 2.4 GHz (nRF24) channel scanner (2.4 GHz app) ------------------------ */
+/* Fill occ[n] with per-bin occupancy 0..100 (hit density) across 2400..2525 MHz. Returns n. */
+int board_nrf_scan(board_t *b, uint8_t *occ, int n);
+
+/* ---- NFC (ST25R3916) poll (NFC app) --------------------------------------- */
+typedef struct {
+    bool     present;
+    char     type[8];   /* "NFC-A" etc. */
+    char     uid[30];   /* hex, colon-separated */
+    uint16_t atqa;
+    uint8_t  sak;
+    uint8_t  amp;       /* field-on amplitude (diagnostics), arbitrary units */
+    uint8_t  phase;     /* field-on phase */
+} board_nfc_tag_t;
+void board_nfc_poll(board_t *b, board_nfc_tag_t *out);
+
+/* ---- LoRa (SX1262) link (LoRa app) ---------------------------------------- */
+typedef struct {
+    int16_t  last_rssi; /* dBm */
+    int8_t   last_snr;  /* dB */
+    uint32_t rx_count;
+    uint32_t tx_count;
+} board_lora_t;
+void board_lora_status(board_t *b, board_lora_t *out);
+void board_lora_tx_test(board_t *b);   /* send one test packet (increments tx_count) */
+
+/* ---- IR (IR app) ---------------------------------------------------------- */
+typedef struct { char proto[8]; uint16_t addr; uint16_t cmd; } board_ir_code_t;
+int board_ir_captures(board_t *b, board_ir_code_t *out, int max);
+
+/* ---- Wi-Fi (deauth app) --------------------------------------------------- */
+typedef struct { char ssid[24]; uint8_t ch; int8_t rssi; } board_ap_t;
+int board_wifi_scan(board_t *b, board_ap_t *out, int max);
+
 #ifdef __cplusplus
 }
 #endif
