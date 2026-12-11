@@ -28,3 +28,7 @@ hardware/SHURIKEN-MkI_Altium.txt
 
 # emulator build output (CMake + fetched LVGL)
 firmware/sim/build/
+
+# macOS "<name> 2.ext" duplicate copies (sync artifacts)
+* 2.*
+* [0-9].*
