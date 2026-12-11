@@ -1,14 +1,6 @@
 <div align="center">
 
-```
-███████╗██╗  ██╗██╗   ██╗██████╗ ██╗██╗  ██╗███████╗███╗   ██╗
-██╔════╝██║  ██║██║   ██║██╔══██╗██║██║ ██╔╝██╔════╝████╗  ██║
-███████╗███████║██║   ██║██████╔╝██║█████╔╝ █████╗  ██╔██╗ ██║
-╚════██║██╔══██║██║   ██║██╔══██╗██║██╔═██╗ ██╔══╝  ██║╚██╗██║
-███████║██║  ██║╚██████╔╝██║  ██║██║██║  ██╗███████╗██║ ╚████║
-╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝
-                      Mk.I  //  rev 1.0
-```
+<img src="assets/banner.svg" width="100%" alt="SHURIKEN Mk.I: Sub-GHz, LoRa, NFC and 2.4 GHz">
 
 ### 🥷 A throwing star for the airwaves, the size of a credit card 🥷
 
@@ -31,7 +23,6 @@
 | Front | Back |
 |:---:|:---:|
 | <img src="hardware/SHURIKEN-MkI_3D_top_angle.png" width="400" alt="Front of the board"> | <img src="hardware/SHURIKEN-MkI_3D_bottom_angle.png" width="400" alt="Back of the board"> |
-| *PRESS OK TO HACK* | *HACK THE PLANET!* |
 
 </div>
 
@@ -93,7 +84,6 @@ flowchart LR
 - [ ] IR capture and replay
 - [ ] Sub-GHz, LoRa, NFC, 2.4 GHz apps
 - [ ] GPIO and UART tools
-- [ ] Hack the planet
 
 ## 📂 The scrolls
 
