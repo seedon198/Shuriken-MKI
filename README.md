@@ -11,8 +11,6 @@
 ![PCB](https://img.shields.io/badge/PCB-4_layer-gold?style=for-the-badge)
 ![Warranty](https://img.shields.io/badge/warranty-VOID-critical?style=for-the-badge)
 
-*`sudo make me a badge`*
-
 </div>
 
 > [!WARNING]
@@ -20,9 +18,9 @@
 
 <div align="center">
 
-| Front | Back |
-|:---:|:---:|
-| <img src="hardware/SHURIKEN-MkI_3D_top_angle.png" width="400" alt="Front of the board"> | <img src="hardware/SHURIKEN-MkI_3D_bottom_angle.png" width="400" alt="Back of the board"> |
+| Front | Back | PCB layout |
+|:---:|:---:|:---:|
+| <img src="hardware/3D_PCB_top_black.png" width="270" alt="3D render of the front of the board"> | <img src="hardware/3D_PCB_bottom.png" width="270" alt="3D render of the back of the board"> | <img src="hardware/PCB.png" width="270" alt="PCB layout showing copper layers"> |
 
 </div>
 
