@@ -83,6 +83,17 @@ void board_5v_set(board_t *b, bool on);
 /* Scan the user-pad I2C bus. Writes found 7-bit addresses to out; returns the count. */
 int  board_i2c_scan(board_t *b, uint8_t *out, int max);
 
+/* ---- Sub-GHz (CC1101) spectrum (Sub-GHz app) ------------------------------ */
+typedef enum { SUBGHZ_BAND_433, SUBGHZ_BAND_868 } subghz_band_t;
+
+/* Fill out[n] with RSSI (dBm, negative) across an n-bin sweep of the band. On hardware this
+ * sets the PE4259 band switch, then steps the CC1101 frequency reading RSSI; in the sim it
+ * returns a synthetic spectrum. Returns the band's base frequency in kHz (bin 0). */
+uint32_t board_subghz_sweep(board_t *b, subghz_band_t band, int8_t *out, int n);
+
+/* kHz per bin, for labelling the peak frequency. */
+uint32_t board_subghz_bin_khz(subghz_band_t band, int n);
+
 #ifdef __cplusplus
 }
 #endif

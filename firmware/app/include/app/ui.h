@@ -23,5 +23,6 @@ typedef struct {
 void ui_init(board_t *board);     /* build the home launcher on the active screen */
 void ui_handle_key(board_key_t k);/* feed a single key-press edge (from input.c) */
 void ui_refresh_status(void);     /* update the status bar (battery etc.); call periodically */
+void ui_tick(void);               /* drive the active app's periodic update (live views) */
 
 #endif /* SHURIKEN_UI_H */
