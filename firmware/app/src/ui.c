@@ -4,6 +4,9 @@
 #include "app/app_files.h"
 #include "app/app_gpio.h"
 #include "app/app_subghz.h"
+#include "app/app_nrf24.h"
+#include "app/app_nfc.h"
+#include "app/app_lora.h"
 
 #include <stdio.h>
 #include "lvgl.h"
@@ -222,6 +225,21 @@ static void open_app(int i)
         s_app_key = app_subghz_handle_key;
         s_app_tick = app_subghz_tick;
         set_footer(app_subghz_footer());
+    } else if (APPS[i].icon == ICON_WIFI24) {
+        app_nrf24_open(s_app_screen, s_board);
+        s_app_key = app_nrf24_handle_key;
+        s_app_tick = app_nrf24_tick;
+        set_footer(app_nrf24_footer());
+    } else if (APPS[i].icon == ICON_NFC) {
+        app_nfc_open(s_app_screen, s_board);
+        s_app_key = app_nfc_handle_key;
+        s_app_tick = app_nfc_tick;
+        set_footer(app_nfc_footer());
+    } else if (APPS[i].icon == ICON_LORA) {
+        app_lora_open(s_app_screen, s_board);
+        s_app_key = app_lora_handle_key;
+        s_app_tick = app_lora_tick;
+        set_footer(app_lora_footer());
     } else {
         lv_obj_t *body = lv_label_create(s_app_screen);
         lv_label_set_text(body, "app scaffold\nlogic lands per\nits own ticket");
