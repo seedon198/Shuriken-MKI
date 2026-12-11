@@ -3,6 +3,7 @@
 #include "app/app_about.h"
 #include "app/app_files.h"
 #include "app/app_gpio.h"
+#include "app/app_subghz.h"
 
 #include <stdio.h>
 #include "lvgl.h"
@@ -36,6 +37,7 @@ static lv_obj_t *s_grid;             /* scrollable tile container */
 static lv_obj_t *s_tiles[APP_COUNT];
 static lv_obj_t *s_app_screen;       /* current app scaffold, or NULL */
 static bool    (*s_app_key)(board_key_t); /* active app's key handler, or NULL */
+static void    (*s_app_tick)(void);       /* active app's periodic update, or NULL */
 
 /* ---- shared chrome -------------------------------------------------------- */
 
@@ -158,6 +160,8 @@ static void make_home(lv_obj_t *parent)
 static void show_home(void)
 {
     if (s_app_screen) { lv_obj_del(s_app_screen); s_app_screen = NULL; }
+    s_app_key = NULL;
+    s_app_tick = NULL;
     lv_obj_clear_flag(s_grid, LV_OBJ_FLAG_HIDDEN);
     s_view = VIEW_HOME;
     set_footer("[OK] open   [^v<>] move");
@@ -178,6 +182,7 @@ static void open_app(int i)
     lv_obj_set_style_radius(s_app_screen, 0, 0);
     lv_obj_set_style_pad_all(s_app_screen, 10, 0);
     lv_obj_clear_flag(s_app_screen, LV_OBJ_FLAG_SCROLLABLE);
+    s_app_tick = NULL;
 
     /* header: icon + app name + an accent underline */
     lv_obj_t *hicon = ui_icon_create(s_app_screen, APPS[i].icon, lv_color_hex(APPS[i].accent));
@@ -212,6 +217,11 @@ static void open_app(int i)
         app_gpio_open(s_app_screen, s_board);
         s_app_key = app_gpio_handle_key;
         set_footer(app_gpio_footer());
+    } else if (APPS[i].icon == ICON_SUBGHZ) {
+        app_subghz_open(s_app_screen, s_board);
+        s_app_key = app_subghz_handle_key;
+        s_app_tick = app_subghz_tick;
+        set_footer(app_subghz_footer());
     } else {
         lv_obj_t *body = lv_label_create(s_app_screen);
         lv_label_set_text(body, "app scaffold\nlogic lands per\nits own ticket");
@@ -234,6 +244,11 @@ void ui_refresh_status(void)
     snprintf(buf, sizeof(buf), "%s %u%%", p.charging ? "CHG" : "BAT", p.battery_pct);
     lv_label_set_text(s_status_batt, buf);
     lv_obj_set_style_text_color(s_status_batt, p.charging ? UI_OK : UI_TEXT, 0);
+}
+
+void ui_tick(void)
+{
+    if (s_view == VIEW_APP && s_app_tick) s_app_tick();
 }
 
 void ui_handle_key(board_key_t k)

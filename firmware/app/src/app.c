@@ -13,6 +13,7 @@
 static board_t     *s_board;
 static board_key_t  s_last_key;
 static uint32_t     s_last_status_ms;
+static uint32_t     s_last_tick_ms;
 
 void app_start(board_t *board)
 {
@@ -36,5 +37,9 @@ void app_tick(void)
     if (now - s_last_status_ms >= 1000) {
         s_last_status_ms = now;
         ui_refresh_status();
+    }
+    if (now - s_last_tick_ms >= 120) {
+        s_last_tick_ms = now;
+        ui_tick();
     }
 }

@@ -114,3 +114,29 @@ int board_i2c_scan(board_t *b, uint8_t *out, int max)
     for (int i = 0; i < n; i++) out[i] = found[i];
     return n;
 }
+
+/* ---- Sub-GHz synthetic spectrum ------------------------------------------- */
+/* 433 path: base 433.05 MHz, 50 kHz/bin. 868 path: base 868.0 MHz, 150 kHz/bin. */
+uint32_t board_subghz_bin_khz(subghz_band_t band, int n)
+{
+    (void)n;
+    return band == SUBGHZ_BAND_433 ? 50 : 150;
+}
+
+uint32_t board_subghz_sweep(board_t *b, subghz_band_t band, int8_t *out, int n)
+{
+    uint32_t t = board_millis(b) / 120; /* slow drift so the view looks live */
+    /* A drifting "signal" peak, plus a fixed one, over a ~-96 dBm noise floor. */
+    int peak_a = (band == SUBGHZ_BAND_433) ? 8  : 20;
+    int peak_b = (int)(t % (uint32_t)n);
+    for (int i = 0; i < n; i++) {
+        int v = -96 + (int)((i * 2654435761u + t * 40503u) % 7) - 3; /* -99..-93 noise */
+        int da = i - peak_a; if (da < 0) da = -da;
+        int db = i - peak_b; if (db < 0) db = -db;
+        if (da <= 2) v += (3 - da) * 16;  /* strong fixed peak */
+        if (db <= 1) v += (2 - db) * 10;  /* weaker roaming peak */
+        if (v > -20) v = -20;
+        out[i] = (int8_t)v;
+    }
+    return band == SUBGHZ_BAND_433 ? 433050u : 868000u;
+}
