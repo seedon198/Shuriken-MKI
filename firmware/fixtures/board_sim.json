@@ -1,0 +1,10 @@
+{
+  "_comment": "Mock-board fixtures for the desktop emulator. Radio-app fixtures (sub-GHz captures, NFC UIDs, etc.) will be added next to this file as their app tickets are built.",
+  "name": "sim",
+  "power": {
+    "battery_pct": 72,
+    "battery_volts": 3.91,
+    "usb_present": true,
+    "charging": true
+  }
+}
