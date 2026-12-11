@@ -12,3 +12,11 @@ if [ -f platformio.ini ]; then
 else
   echo "SKIP build (no platformio.ini yet)"
 fi
+
+# Desktop emulator: only verified when already configured, to keep pushes fast.
+# Run scripts/sim.sh build once to opt in.
+if [ -d firmware/sim/build ]; then
+  cmake --build firmware/sim/build -j4 >/dev/null && echo "PASS sim build" || { echo "FAIL sim build"; exit 1; }
+else
+  echo "SKIP sim build (run scripts/sim.sh build to enable)"
+fi

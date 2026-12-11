@@ -25,3 +25,6 @@ secrets.h
 # large or duplicate hardware exports
 hardware/SHURIKEN-MkI_3D.txt
 hardware/SHURIKEN-MkI_Altium.txt
+
+# emulator build output (CMake + fetched LVGL)
+firmware/sim/build/
