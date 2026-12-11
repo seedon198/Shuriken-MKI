@@ -1,5 +1,6 @@
 #include "app/ui.h"
 #include "app/app_settings.h"
+#include "app/app_about.h"
 
 #include <stdio.h>
 #include "lvgl.h"
@@ -197,6 +198,10 @@ static void open_app(int i)
         app_settings_open(s_app_screen);
         s_app_key = app_settings_handle_key;
         set_footer(app_settings_footer());
+    } else if (APPS[i].icon == ICON_ABOUT) {
+        app_about_open(s_app_screen, s_board);
+        s_app_key = NULL;
+        set_footer("[BACK] home");
     } else {
         lv_obj_t *body = lv_label_create(s_app_screen);
         lv_label_set_text(body, "app scaffold\nlogic lands per\nits own ticket");
