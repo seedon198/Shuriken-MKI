@@ -13,6 +13,9 @@
 struct board {
     board_key_t key;
     uint64_t    t0_ms;
+    board_pin_mode_t gpio_mode[4];
+    bool             gpio_level[4];
+    bool             five_v;
 };
 
 static uint64_t now_ms(void)
@@ -52,4 +55,62 @@ const char *board_name(board_t *b) { (void)b; return "sim"; }
 void board_sim_push_key(board_t *b, board_key_t key)
 {
     if (b) b->key = key;
+}
+
+/* ---- Storage: a small mock SD tree under /shuriken ------------------------- */
+#include <string.h>
+
+typedef struct { const char *path; board_file_t entries[6]; int n; } mock_dir_t;
+static const mock_dir_t MOCK_FS[] = {
+    { "/shuriken", {
+        { "subghz", 0, true }, { "nfc", 0, true }, { "ir", 0, true },
+        { "readme.txt", 142, false } }, 4 },
+    { "/shuriken/subghz", {
+        { "garage_01.sub", 2310, false }, { "doorbell.sub", 1870, false } }, 2 },
+    { "/shuriken/nfc", { { "ntag215_dump.bin", 540, false } }, 1 },
+    { "/shuriken/ir", { { "tv_samsung.ir", 980, false }, { "ac_daikin.ir", 1240, false } }, 2 },
+};
+
+int board_fs_list(board_t *b, const char *path, board_file_t *out, int max)
+{
+    (void)b;
+    for (unsigned i = 0; i < sizeof(MOCK_FS) / sizeof(MOCK_FS[0]); i++) {
+        if (strcmp(MOCK_FS[i].path, path) == 0) {
+            int n = MOCK_FS[i].n < max ? MOCK_FS[i].n : max;
+            for (int j = 0; j < n; j++) out[j] = MOCK_FS[i].entries[j];
+            return n;
+        }
+    }
+    return -1;
+}
+
+/* ---- GPIO header tools ---------------------------------------------------- */
+board_pin_mode_t board_gpio_mode(board_t *b, int idx)
+{
+    return (b && idx >= 0 && idx < 4) ? b->gpio_mode[idx] : BOARD_PIN_IN;
+}
+void board_gpio_set_mode(board_t *b, int idx, board_pin_mode_t m)
+{
+    if (b && idx >= 0 && idx < 4) b->gpio_mode[idx] = m;
+}
+bool board_gpio_level(board_t *b, int idx)
+{
+    return (b && idx >= 0 && idx < 4) ? b->gpio_level[idx] : false;
+}
+void board_gpio_set_level(board_t *b, int idx, bool high)
+{
+    if (b && idx >= 0 && idx < 4) b->gpio_level[idx] = high;
+}
+
+bool board_5v_enabled(board_t *b) { return b ? b->five_v : false; }
+void board_5v_set(board_t *b, bool on) { if (b) b->five_v = on; }
+
+int board_i2c_scan(board_t *b, uint8_t *out, int max)
+{
+    (void)b;
+    /* The known on-board I2C devices (TCA9555, MAX17048). */
+    static const uint8_t found[] = { 0x20, 0x36 };
+    int n = (int)(sizeof(found)) < max ? (int)sizeof(found) : max;
+    for (int i = 0; i < n; i++) out[i] = found[i];
+    return n;
 }

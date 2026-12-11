@@ -58,6 +58,31 @@ uint32_t    board_millis(board_t *b);
 /* Identity string for the about screen / logs, e.g. "sim" or "esp32-s3". */
 const char *board_name(board_t *b);
 
+/* ---- Storage (Files app) -------------------------------------------------- */
+typedef struct {
+    char     name[32];
+    uint32_t size;    /* bytes; 0 for a directory */
+    bool     is_dir;
+} board_file_t;
+
+/* List one directory. Returns the entry count (<= max), or -1 if the path is unknown. */
+int board_fs_list(board_t *b, const char *path, board_file_t *out, int max);
+
+/* ---- GPIO header tools (GPIO app) ----------------------------------------- */
+/* idx 0..3 -> header pads H1..H4 (board IO40/41/42/47). */
+typedef enum { BOARD_PIN_IN, BOARD_PIN_OUT } board_pin_mode_t;
+
+board_pin_mode_t board_gpio_mode(board_t *b, int idx);
+void             board_gpio_set_mode(board_t *b, int idx, board_pin_mode_t m);
+bool             board_gpio_level(board_t *b, int idx);        /* read (IN) or latched (OUT) */
+void             board_gpio_set_level(board_t *b, int idx, bool high);
+
+bool board_5v_enabled(board_t *b);         /* the switchable 5 V boost pad */
+void board_5v_set(board_t *b, bool on);
+
+/* Scan the user-pad I2C bus. Writes found 7-bit addresses to out; returns the count. */
+int  board_i2c_scan(board_t *b, uint8_t *out, int max);
+
 #ifdef __cplusplus
 }
 #endif

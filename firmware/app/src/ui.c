@@ -1,6 +1,8 @@
 #include "app/ui.h"
 #include "app/app_settings.h"
 #include "app/app_about.h"
+#include "app/app_files.h"
+#include "app/app_gpio.h"
 
 #include <stdio.h>
 #include "lvgl.h"
@@ -202,6 +204,14 @@ static void open_app(int i)
         app_about_open(s_app_screen, s_board);
         s_app_key = NULL;
         set_footer("[BACK] home");
+    } else if (APPS[i].icon == ICON_SD) {
+        app_files_open(s_app_screen, s_board);
+        s_app_key = app_files_handle_key;
+        set_footer(app_files_footer());
+    } else if (APPS[i].icon == ICON_GPIO) {
+        app_gpio_open(s_app_screen, s_board);
+        s_app_key = app_gpio_handle_key;
+        set_footer(app_gpio_footer());
     } else {
         lv_obj_t *body = lv_label_create(s_app_screen);
         lv_label_set_text(body, "app scaffold\nlogic lands per\nits own ticket");
