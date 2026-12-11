@@ -108,16 +108,6 @@ No GitHub Actions here. The dojo trains at home.
 
 It checks the pin header against the netlist, and builds the firmware once there is a `platformio.ini`.
 
-## 🥚 Found on the silkscreen
-
-```
-There's no place like 127.0.0.1
-I void warranties.
-If you can read this, the screen fell off.
-WARNING: contains RF. Handle with curiosity.
-UNIT ____ / 10
-```
-
 ## ⚖️ Don't be that ninja
 
 Only poke at devices, cards and networks you own or have permission to test. Radio rules differ by country, so check which frequencies and power levels you may transmit on. In India, LoRa lives at 865 to 867 MHz.
@@ -125,12 +115,6 @@ Only poke at devices, cards and networks you own or have permission to test. Rad
 ---
 
 <div align="center">
-
-```
-. ● .
-. . ●
-● ● ●
-```
 
 **Designed by [Seedon D'Souza](https://github.com/seedon198)** · [hwdojo.com](https://www.hwdojo.com)
 
