@@ -1,4 +1,5 @@
 #include "app/ui.h"
+#include "app/app_settings.h"
 
 #include <stdio.h>
 #include "lvgl.h"
@@ -31,6 +32,7 @@ static lv_obj_t *s_footer;
 static lv_obj_t *s_grid;             /* scrollable tile container */
 static lv_obj_t *s_tiles[APP_COUNT];
 static lv_obj_t *s_app_screen;       /* current app scaffold, or NULL */
+static bool    (*s_app_key)(board_key_t); /* active app's key handler, or NULL */
 
 /* ---- shared chrome -------------------------------------------------------- */
 
@@ -191,14 +193,20 @@ static void open_app(int i)
     lv_obj_set_style_border_width(rule, 0, 0);
     lv_obj_set_style_radius(rule, 0, 0);
 
-    lv_obj_t *body = lv_label_create(s_app_screen);
-    lv_label_set_text(body, "app scaffold\nlogic lands per\nits own ticket");
-    lv_obj_set_style_text_font(body, ui_font_mono(), 0);
-    lv_obj_set_style_text_color(body, UI_DIM, 0);
-    lv_obj_align(body, LV_ALIGN_CENTER, 0, 6);
-
+    if (APPS[i].icon == ICON_SETTINGS) {
+        app_settings_open(s_app_screen);
+        s_app_key = app_settings_handle_key;
+        set_footer(app_settings_footer());
+    } else {
+        lv_obj_t *body = lv_label_create(s_app_screen);
+        lv_label_set_text(body, "app scaffold\nlogic lands per\nits own ticket");
+        lv_obj_set_style_text_font(body, ui_font_mono(), 0);
+        lv_obj_set_style_text_color(body, UI_DIM, 0);
+        lv_obj_align(body, LV_ALIGN_CENTER, 0, 6);
+        s_app_key = NULL;
+        set_footer("[BACK] home");
+    }
     s_view = VIEW_APP;
-    set_footer("[BACK] home");
 }
 
 /* ---- public API ----------------------------------------------------------- */
@@ -225,6 +233,7 @@ void ui_handle_key(board_key_t k)
             default: break;
         }
     } else { /* VIEW_APP */
+        if (s_app_key && s_app_key(k)) return; /* app consumed it */
         if (k == BOARD_KEY_BACK) show_home();
     }
 }
