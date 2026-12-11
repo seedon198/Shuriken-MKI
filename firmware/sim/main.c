@@ -27,6 +27,27 @@ void board_sim_push_key(board_t *b, board_key_t key);
 #define DISP_W 240
 #define DISP_H 240
 
+/* Inject a comma-separated key sequence through the sim board (for scripted screenshots). */
+static void inject_keys(board_t *board, const char *csv)
+{
+    char tmp[128];
+    strncpy(tmp, csv, sizeof(tmp) - 1);
+    tmp[sizeof(tmp) - 1] = 0;
+    for (char *tok = strtok(tmp, ","); tok; tok = strtok(NULL, ",")) {
+        board_key_t k = BOARD_KEY_NONE;
+        if      (!strcmp(tok, "up"))    k = BOARD_KEY_UP;
+        else if (!strcmp(tok, "down"))  k = BOARD_KEY_DOWN;
+        else if (!strcmp(tok, "left"))  k = BOARD_KEY_LEFT;
+        else if (!strcmp(tok, "right")) k = BOARD_KEY_RIGHT;
+        else if (!strcmp(tok, "ok"))    k = BOARD_KEY_OK;
+        else if (!strcmp(tok, "back"))  k = BOARD_KEY_BACK;
+        board_sim_push_key(board, k);
+        for (int i = 0; i < 4; i++) { app_tick(); lv_timer_handler(); }
+        board_sim_push_key(board, BOARD_KEY_NONE);
+        for (int i = 0; i < 2; i++) { app_tick(); lv_timer_handler(); }
+    }
+}
+
 static board_key_t key_from_sdl(void)
 {
     const Uint8 *s = SDL_GetKeyboardState(NULL);
@@ -107,10 +128,12 @@ static int take_screenshot(const char *path)
 int main(int argc, char **argv)
 {
     const char *shot_path = NULL;
+    const char *keys = NULL;   /* comma list: up,down,left,right,ok,back - injected before a shot */
     int frames = 60;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--screenshot") && i + 1 < argc) shot_path = argv[++i];
         else if (!strcmp(argv[i], "--frames") && i + 1 < argc) frames = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--keys") && i + 1 < argc) keys = argv[++i];
     }
 
     lv_init();
@@ -128,6 +151,8 @@ int main(int argc, char **argv)
         lv_display_set_flush_cb(disp, flush_noop);
         app_start(board);
         for (int i = 0; i < frames; i++) { app_tick(); lv_timer_handler(); }
+        if (keys) inject_keys(board, keys);
+        for (int i = 0; i < 10; i++) { app_tick(); lv_timer_handler(); }
         lv_refr_now(disp);
         rc = take_screenshot(shot_path);
     } else {

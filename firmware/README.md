@@ -33,7 +33,19 @@ scripts/sim.sh shot      # headless screenshot -> docs/screenshots/emulator-home
 ```
 
 Screenshots render on an offscreen LVGL display (no window server needed), so they work over SSH
-and in local CI.
+and in local CI. `--keys up,down,ok,back` scripts a key sequence before the shot.
+
+## UI system (#10)
+
+One shared visual language for every app (`app/ui_theme.h`, `app/ui.*`): gold-on-black from the
+board's silkscreen, a pixel-mono "terminal" face for data, and colour used to encode **state**
+(gold = selection, red = armed/transmit, green = ok/connected, cyan = radio). A persistent status
+bar and footer key-legend frame a grid launcher (not a single-column list); the D-pad moves the
+selection, OK enters an app, BACK returns. Every app — including ported ones — is re-skinned to it.
+
+| Home launcher | App scaffold |
+|:---:|:---:|
+| ![home](../docs/screenshots/ui-home.png) | ![app](../docs/screenshots/ui-app.png) |
 
 ## Fixture interface
 

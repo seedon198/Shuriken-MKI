@@ -20,7 +20,7 @@ case "${1:-build}" in
   run)   build; "$BUILD/shuriken_sim" ;;
   shot)
     build
-    out="${2:-docs/screenshots/emulator-home.png}"
+    out="${2:-docs/screenshots/ui-home.png}"
     mkdir -p "$(dirname "$out")"
     tmp="$(mktemp -t shuriken_shot).bmp"
     SDL_VIDEODRIVER=dummy "$BUILD/shuriken_sim" --screenshot "$tmp" --frames 30

@@ -39,9 +39,11 @@ target_include_directories(lvgl PUBLIC ${SDL2_ALL_INCLUDE_DIRS})
 # --- firmware (portable app + sim board) ------------------------------------
 set(FW_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
+file(GLOB APP_SOURCES CONFIGURE_DEPENDS ${FW_DIR}/app/src/*.c)
+
 add_executable(shuriken_sim
     main.c
-    ${FW_DIR}/app/src/app.c
+    ${APP_SOURCES}
     ${FW_DIR}/board/sim/board_sim.c
 )
 

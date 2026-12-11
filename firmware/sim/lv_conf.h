@@ -30,9 +30,11 @@
 #define LV_USE_LOG 1
 #define LV_LOG_LEVEL LV_LOG_LEVEL_WARN
 
-/* Fonts used by the placeholder UI. */
+/* Fonts: Montserrat for titles, UNSCII (pixel mono) for the terminal-style data/labels. */
 #define LV_FONT_MONTSERRAT_14 1
 #define LV_FONT_MONTSERRAT_20 1
 #define LV_FONT_MONTSERRAT_28 1
+#define LV_FONT_UNSCII_8  1
+#define LV_FONT_UNSCII_16 1
 
 #endif /* LV_CONF_H */
