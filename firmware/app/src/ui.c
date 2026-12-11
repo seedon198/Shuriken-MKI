@@ -6,16 +6,16 @@
 /* The v1.0 app set (ticket scope). Accent encodes family: cyan = radio, gold = tag/IR,
  * red = armed (Wi-Fi deauth), dim = system. */
 static const ui_app_t APPS[] = {
-    { "Sub-GHz",  "RF",  0x39C0C8 },
-    { "LoRa",     "LoR", 0x39C0C8 },
-    { "NFC",      "NFC", 0xE5BC4F },
-    { "2.4 GHz",  "2G4", 0x39C0C8 },
-    { "Infrared", "IR",  0xE5BC4F },
-    { "Files",    "SD",  0xF2F2F2 },
-    { "GPIO",     "IO",  0xF2F2F2 },
-    { "Wi-Fi",    "WFI", 0xE5484D },
-    { "Settings", "CFG", 0x6E6E6E },
-    { "About",    "?",   0x6E6E6E },
+    { "Sub-GHz",  ICON_SUBGHZ,   0x39C0C8 },
+    { "LoRa",     ICON_LORA,     0x39C0C8 },
+    { "NFC",      ICON_NFC,      0xE5BC4F },
+    { "2.4 GHz",  ICON_WIFI24,   0x39C0C8 },
+    { "Infrared", ICON_IR,       0xE5BC4F },
+    { "Files",    ICON_SD,       0xF2F2F2 },
+    { "GPIO",     ICON_GPIO,     0xF2F2F2 },
+    { "Wi-Fi",    ICON_DEAUTH,   0xE5484D },
+    { "Settings", ICON_SETTINGS, 0x6E6E6E },
+    { "About",    ICON_ABOUT,    0x6E6E6E },
 };
 #define APP_COUNT ((int)(sizeof(APPS) / sizeof(APPS[0])))
 #define GRID_COLS 3
@@ -135,11 +135,8 @@ static void make_home(lv_obj_t *parent)
         lv_obj_set_style_pad_all(t, 0, 0);
         lv_obj_clear_flag(t, LV_OBJ_FLAG_SCROLLABLE);
 
-        lv_obj_t *mnem = lv_label_create(t);
-        lv_label_set_text(mnem, APPS[i].mnem);
-        lv_obj_set_style_text_font(mnem, ui_font_mono(), 0);
-        lv_obj_set_style_text_color(mnem, lv_color_hex(APPS[i].accent), 0);
-        lv_obj_align(mnem, LV_ALIGN_TOP_MID, 0, 8);
+        lv_obj_t *icon = ui_icon_create(t, APPS[i].icon, lv_color_hex(APPS[i].accent));
+        lv_obj_align(icon, LV_ALIGN_TOP_MID, 0, 6);
 
         lv_obj_t *name = lv_label_create(t);
         lv_label_set_text(name, APPS[i].name);
@@ -177,12 +174,15 @@ static void open_app(int i)
     lv_obj_set_style_pad_all(s_app_screen, 10, 0);
     lv_obj_clear_flag(s_app_screen, LV_OBJ_FLAG_SCROLLABLE);
 
-    /* header: app name + an accent underline */
+    /* header: icon + app name + an accent underline */
+    lv_obj_t *hicon = ui_icon_create(s_app_screen, APPS[i].icon, lv_color_hex(APPS[i].accent));
+    lv_obj_align(hicon, LV_ALIGN_TOP_LEFT, 0, 0);
+
     lv_obj_t *title = lv_label_create(s_app_screen);
     lv_label_set_text(title, APPS[i].name);
     lv_obj_set_style_text_font(title, ui_font_title(), 0);
     lv_obj_set_style_text_color(title, UI_TEXT, 0);
-    lv_obj_align(title, LV_ALIGN_TOP_LEFT, 0, 0);
+    lv_obj_align(title, LV_ALIGN_TOP_LEFT, 36, 2);
 
     lv_obj_t *rule = lv_obj_create(s_app_screen);
     lv_obj_set_size(rule, 40, 3);

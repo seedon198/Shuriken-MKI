@@ -11,12 +11,12 @@
 
 #include "board.h"
 #include "app/ui_theme.h"
+#include "app/ui_icons.h"
 
-/* An entry in the launcher. `mnem` is a short gold mnemonic drawn on the tile until real
- * icons exist; `accent` colours it by family (radio = cyan, etc.). */
+/* An entry in the launcher. `accent` colours the icon by family (radio = cyan, etc.). */
 typedef struct {
     const char *name;
-    const char *mnem;
+    ui_icon_t   icon;
     uint32_t    accent;   /* 0xRRGGBB; use lv_color_hex() at draw time */
 } ui_app_t;
 
