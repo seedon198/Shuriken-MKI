@@ -1,0 +1,27 @@
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# PlatformIO / build output
+.pio/
+build/
+*.bin
+*.elf
+*.map
+
+# Python
+__pycache__/
+*.pyc
+
+# secrets and local config
+.env
+.env.*
+secrets.h
+*.pem
+*.key
+
+# large or duplicate hardware exports
+hardware/SHURIKEN-MkI_3D.txt
+hardware/SHURIKEN-MkI_Altium.txt
