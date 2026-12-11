@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a capability, app, or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem or use case behind the request.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What you'd like to see. Link datasheets or reference projects if relevant.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sub-GHz (CC1101)
+        - LoRa (SX1262)
+        - NFC / HF RFID (ST25R3916)
+        - 2.4 GHz (nRF24)
+        - IR
+        - UI / UX
+        - GPIO / UART tools
+        - Power / battery
+        - Build / tooling
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: responsible-use
+    attributes:
+      label: Responsible use
+      options:
+        - label: This request is for authorized testing, education, or research — not for attacking systems without permission.
+          required: true

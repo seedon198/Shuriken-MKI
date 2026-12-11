@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in the firmware, emulator, or tooling misbehaves
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a report. **Do not report security vulnerabilities here** —
+        see [SECURITY.md](../blob/main/SECURITY.md) for private disclosure.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Desktop emulator (sim)
+        - Real hardware
+        - Build / tooling (scripts/CI)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Firmware version string or git commit hash.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste any relevant USB-serial or build output. PASS/FAIL lines are helpful.
+      render: shell
+  - type: checkboxes
+    id: hardware-tested
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand this project is pre-hardware and much of it is untested on a real board.
+          required: true

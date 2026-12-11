@@ -9,6 +9,7 @@
 ![MCU](https://img.shields.io/badge/MCU-ESP32--S3-red?style=for-the-badge)
 ![Size](https://img.shields.io/badge/size-54×85.6mm-black?style=for-the-badge)
 ![PCB](https://img.shields.io/badge/PCB-4_layer-gold?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
 
 </div>
 
@@ -69,6 +70,26 @@ flowchart LR
 > [!IMPORTANT]
 > All four radios share one load switch. Drive `RF_EN` high and wait at least 5 ms before talking to any of them. Before cutting the rail, release the SPI pins so they don't back-power the chips.
 
+## Firmware UI
+
+The firmware is still being written, but the screens already run on a desktop
+emulator (LVGL + SDL) against mocked data — no real radios yet. This is how the
+UI is built and screenshotted before hardware arrives.
+
+<div align="center">
+
+| Home launcher | Sub-GHz | NFC | LoRa |
+|:---:|:---:|:---:|:---:|
+| ![Home launcher](docs/screenshots/ui-home.png) | ![Sub-GHz](docs/screenshots/ui-subghz.png) | ![NFC](docs/screenshots/ui-nfc.png) | ![LoRa](docs/screenshots/ui-lora.png) |
+| **2.4 GHz** | **Files** | **GPIO tools** | **Settings** |
+| ![2.4 GHz](docs/screenshots/ui-nrf24.png) | ![Files](docs/screenshots/ui-files.png) | ![GPIO tools](docs/screenshots/ui-gpio.png) | ![Settings](docs/screenshots/ui-settings.png) |
+
+</div>
+
+> [!NOTE]
+> These are emulator renders of the UI, not photos of hardware. Radio data is
+> mocked until the boards arrive.
+
 ## Roadmap
 
 - [x] Design the board
@@ -89,6 +110,8 @@ flowchart LR
 | [`shuriken_board_pins.h`](shuriken_board_pins.h) | Every GPIO, expander bit and I²C address |
 | [`shuriken_netlist.txt`](shuriken_netlist.txt) | Pin-to-net map from the routed PCB. **The source of truth** |
 | [`hardware/`](hardware) | BOM, placement, Gerber, ODB++, Altium export, netlist, renders |
+| [`firmware/`](firmware) | Firmware, UI, and the desktop emulator ([details](firmware/README.md)) |
+| [`docs/research/`](docs/research) | Emulation approach and per-app port-source notes |
 | [`scripts/`](scripts) | Local CI |
 
 > [!CAUTION]
@@ -108,6 +131,21 @@ It checks the pin header against the netlist, and builds the firmware once there
 ## Responsible use
 
 Only test devices, cards and networks you own or have permission to test. Radio rules differ by country, so check which frequencies and power levels you may transmit on. In India, LoRa operates at 865 to 867 MHz.
+
+Transmit features are gated behind a TX-unlock toggle that resets off on every
+boot. To report a security issue, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Contributions are welcome — the firmware is pre-hardware and there's plenty to
+do. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please keep to the
+[Code of Conduct](CODE_OF_CONDUCT.md). Checks run locally via `./scripts/ci.sh`;
+this repository does not use GitHub Actions.
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party libraries ported into the
+firmware carry their own licenses, noted in [`docs/research/`](docs/research).
 
 ---
 
