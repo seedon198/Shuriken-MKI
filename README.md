@@ -2,14 +2,13 @@
 
 <img src="assets/banner.svg" width="100%" alt="SHURIKEN Mk.I: Sub-GHz, LoRa, NFC and 2.4 GHz">
 
-### 🥷 A throwing star for the airwaves, the size of a credit card 🥷
+### A credit-card-sized multi-tool for radio and hardware exploration
 
-**Sub-GHz · LoRa · NFC · 2.4 GHz · IR · USB-C · microSD · blinkenlights**
+**Sub-GHz · LoRa · NFC · 2.4 GHz · IR · USB-C · microSD**
 
 ![MCU](https://img.shields.io/badge/MCU-ESP32--S3-red?style=for-the-badge)
 ![Size](https://img.shields.io/badge/size-54×85.6mm-black?style=for-the-badge)
 ![PCB](https://img.shields.io/badge/PCB-4_layer-gold?style=for-the-badge)
-![Warranty](https://img.shields.io/badge/warranty-VOID-critical?style=for-the-badge)
 
 </div>
 
@@ -26,23 +25,23 @@
 
 ---
 
-## ⚔️ The arsenal
+## Features
 
-| | Weapon | Silicon | Range of mischief |
-|:-:|---|---|---|
-| 📡 | **Sub-GHz** | TI CC1101 + switched filter paths, SMA | 315 / 433 / 868 / 915 MHz |
-| 🛰️ | **LoRa** | Seeed Wio-SX1262, chip antenna | 868 MHz |
-| 💳 | **NFC / HF RFID** | ST25R3916 + coil etched into the PCB | 13.56 MHz |
-| 🐝 | **2.4 GHz** | nRF24L01+ with PA/LNA | 2.400 to 2.525 GHz |
-| 🔦 | **Infrared** | TSOP75438 in, 940 nm LED out | 38 kHz |
-| 🖥️ | **Display** | 1.54" IPS, 240×240, ST7789V | your face |
-| 🕹️ | **Controls** | 5-way stick, OK, BACK, RESET | your thumbs |
-| 💾 | **Loot storage** | microSD | captures and dumps |
-| 🌈 | **Feedback** | 3× WS2812B, buzzer, vibration motor | annoy the room |
-| 🔌 | **Expansion** | 4 GPIO pads, UART, switchable 5 V | solder and pray |
-| 🔋 | **Power** | LiPo charger, fuel gauge, hard power switch | unplugged |
+| Function | Hardware | Details |
+|---|---|---|
+| **Sub-GHz** | TI CC1101, switched filter paths, SMA | 315 / 433 / 868 / 915 MHz |
+| **LoRa** | Seeed Wio-SX1262, chip antenna | 868 MHz |
+| **NFC / HF RFID** | ST25R3916, coil etched into the PCB | 13.56 MHz |
+| **2.4 GHz** | nRF24L01+ with PA/LNA | 2.400 to 2.525 GHz |
+| **Infrared** | TSOP75438 receiver, 940 nm LED | 38 kHz |
+| **Display** | ST7789V | 1.54" IPS, 240×240 |
+| **Controls** | 5-way stick and buttons | OK, BACK, RESET |
+| **Storage** | microSD | Captures and dumps |
+| **Feedback** | 3× WS2812B, buzzer, vibration motor | Light, sound and haptics |
+| **Expansion** | GPIO pads and UART | 4 GPIO, switchable 5 V |
+| **Power** | LiPo charger and fuel gauge | Hard power switch |
 
-## 🧠 Nervous system
+## System architecture
 
 ```mermaid
 flowchart LR
@@ -68,22 +67,22 @@ flowchart LR
 ```
 
 > [!IMPORTANT]
-> All four radios sleep behind one load switch. Drive `RF_EN` high and wait at least 5 ms before talking to any of them. Before cutting the rail, release the SPI pins so they don't back-power the chips.
+> All four radios share one load switch. Drive `RF_EN` high and wait at least 5 ms before talking to any of them. Before cutting the rail, release the SPI pins so they don't back-power the chips.
 
-## 🗺️ Roadmap to world domination
+## Roadmap
 
 - [x] Design the board
 - [x] Send it to the fab
 - [ ] Hand-solder LoRa module, display and battery
-- [ ] Boot, USB log, first blink
+- [ ] Boot, USB log, status LED
 - [ ] I²C, buttons, display
 - [ ] Buzzer, motor, LEDs, microSD
-- [ ] Wake the radios
+- [ ] Radio power-up and chip identification
 - [ ] IR capture and replay
 - [ ] Sub-GHz, LoRa, NFC, 2.4 GHz apps
 - [ ] GPIO and UART tools
 
-## 📂 The scrolls
+## Repository contents
 
 | Path | What it is |
 |---|---|
@@ -96,9 +95,9 @@ flowchart LR
 > The EasyEDA schematic is out of sync with the PCB. Don't take pin numbers from it.
 > Use `SHURIKEN-MkI_BOM_v2.csv`; the older BOM has placeholder NFC parts.
 
-## 🧪 Local CI
+## Local CI
 
-No GitHub Actions here. The dojo trains at home.
+This repository does not use GitHub Actions. Checks run locally:
 
 ```sh
 ./scripts/ci.sh
@@ -106,9 +105,9 @@ No GitHub Actions here. The dojo trains at home.
 
 It checks the pin header against the netlist, and builds the firmware once there is a `platformio.ini`.
 
-## ⚖️ Don't be that ninja
+## Responsible use
 
-Only poke at devices, cards and networks you own or have permission to test. Radio rules differ by country, so check which frequencies and power levels you may transmit on. In India, LoRa lives at 865 to 867 MHz.
+Only test devices, cards and networks you own or have permission to test. Radio rules differ by country, so check which frequencies and power levels you may transmit on. In India, LoRa operates at 865 to 867 MHz.
 
 ---
 
